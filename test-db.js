@@ -1,0 +1,16 @@
+require("dotenv").config();
+
+const pool = require("./config/db");
+
+async function testConnection() {
+  try {
+    const result = await pool.query("SELECT NOW()");
+    console.log(result.rows);
+    process.exit(0);
+  } catch (error) {
+    console.error(error);
+    process.exit(1);
+  }
+}
+
+testConnection();
